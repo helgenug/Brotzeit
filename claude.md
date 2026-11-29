@@ -387,7 +387,7 @@ Prozess-Schritte (nummeriert 1–4):
 - Geburtstagstorten — `https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&fit=crop`
 - Motivtorten — `https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=800&q=80&fit=crop`
 - Cupcakes & Petitfours — `https://images.unsplash.com/photo-1519869325930-281384150729?w=800&q=80&fit=crop`
-Jede Karte: Link → `mailto:info@brotzeit-rostock.de`
+Jede Karte: Link → Anfrageformular (`#anfrage`), KEIN `mailto:` (siehe Arbeitsprotokoll 2026-11-29)
 
 **Sektion 3 — Saisonale Kacheln (identisch zu speisekarte.html, 4 Kacheln):**
 Ostern · Muttertag · Valentinstag · Weihnachten
@@ -466,7 +466,7 @@ Inhalt (2 Sektionen):
 Spalte 1 — Adresse & Öffnungszeiten:
 Am Vögenteich 24, 18055 Rostock
 Tel: 0381 87729509 (als tel-Link)
-E-Mail: info@brotzeit-rostock.de (als mailto-Link)
+(KEINE E-Mail-Adresse — seit 2026-11-29 auf Kundenwunsch entfernt)
 Öffnungszeiten-Tabelle (Mo–Fr 07:30–17:30, Sa 08:00–16:30, So geschlossen)
 
 Spalte 2 — Google Maps Embed:
@@ -753,7 +753,10 @@ Stückzahl-Feld Pflicht mit `min="40"`, Live-Warnung + Browser-Popup über
   bestehenden `img`-Selektoren greifen weiter. Das erste
   sichtbare Hero-Bild wird priorisiert, nachfolgende Bilder werden lazy geladen.
 - Aktiver Nav-Link erhält Klasse `active`
-- Alle `mailto:`-Links mit echter Adresse: `info@brotzeit-rostock.de`
+- KEINE öffentliche E-Mail-Adresse und KEINE `mailto:`-Links auf den Seiten
+  (Kundenwunsch 2026-11-29). `info@brotzeit-rostock.de` bleibt nur als
+  serverseitiger Formular-Empfänger in `api/formular.js`. Ausnahme: Impressum
+  und Datenschutz zeigen `mail@sparre.de` (Pflichtangabe § 5 DDG).
 - Alle `tel:`-Links: `+493818772950`
 - Google Maps Embed auf kontakt.html: echter Embed-Code seit 2026-08-26
   aktiv (siehe Arbeitsprotokoll)
@@ -1010,6 +1013,29 @@ nachfragen — die Redirect-Logik aus der Tabelle oben lässt sich leicht
 
 Diese Sektion wird bei JEDER Änderung an der Website fortgeschrieben
 (neuester Eintrag oben). Priorität hat immer die Website selbst.
+
+### 2026-11-29 — E-Mail-Adresse info@brotzeit-rostock.de von allen Seiten entfernt
+
+**Wunsch (Kunde):** Die Adresse `info@brotzeit-rostock.de` soll komplett von
+der Website verschwinden. Die Formulare bleiben unverändert.
+
+**Umgesetzte Schritte:**
+1. Sichtbare Adresse samt `mailto:`-Link entfernt: index.html (Adressblock
+   Öffnungszeiten), kontakt.html (Zeile „E-Mail"), canapes.html, sushi.html,
+   torten.html (jeweils Zeile „E-Mail" im Anfrage-Block).
+2. `"email"` aus dem JSON-LD von index.html und kontakt.html entfernt, Adresse
+   aus der Canapé-FAQ (sichtbar + FAQPage-Schema) und aus llms.txt gestrichen.
+3. Hinweise „per E-Mail" ohne Adresse umformuliert auf Formular/Telefon:
+   index.html (Torten-FAQ + Schema, Block „Jetzt schreiben"), kontakt.html
+   (Meta-Beschreibungen, Teaser), sushi.html und torten.html (FAQ + Schema,
+   Prozess-Schritt 1), speisekarte.html (Link jetzt auf kontakt.html).
+4. Geprüft bei 1366/768/375 px: kein horizontales Scrollen, keine
+   Konsolenfehler, kein `mailto:` mehr außerhalb von Impressum/Datenschutz.
+
+**Bewusst unverändert:** `api/formular.js` (Empfänger bleibt
+`info@brotzeit-rostock.de`, nicht öffentlich sichtbar) sowie
+`mail@sparre.de` in impressum.html und datenschutz.html — eine
+E-Mail-Adresse im Impressum ist nach § 5 DDG Pflicht.
 
 ### 2026-11-06 (später) — SEO-Runde: Suchbegriffe Bäckerei/Bäcker/Hochzeitstorten, Hochzeitstorten-Abschnitt, Definitionen + FAQ für Bäcker-Sushi und Canapés, Schema, llms.txt, Bild-Sitemap, WebP
 
