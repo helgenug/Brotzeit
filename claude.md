@@ -1021,6 +1021,29 @@ nachfragen — die Redirect-Logik aus der Tabelle oben lässt sich leicht
 Diese Sektion wird bei JEDER Änderung an der Website fortgeschrieben
 (neuester Eintrag oben). Priorität hat immer die Website selbst.
 
+### 2026-11-30 — Torten: Personenzahl im Online-Formular auf höchstens 30 begrenzt
+
+**Wunsch (Kunde):** Im Bestellformular für Torten soll die Personenzahl
+auf 30 begrenzt sein.
+
+**Umgesetzte Schritte:**
+1. torten.html: Feld „Personenzahl" mit `max="30"` und eigener Meldung
+   (`data-mengen-max-text`). Bei Anlass „Cupcakes" (Stückzahl) entfällt die
+   Obergrenze, die Mindestmenge 40 bleibt.
+2. shared.js: Mengenprüfung um Obergrenze erweitert (Live-Warnung +
+   Browser-Meldung, gleiche Mechanik wie bei der Mindestmenge).
+3. kontakt.html: Betreff „Torte bestellen" ebenfalls 15–30 Personen, damit
+   die Grenze nicht über das Kontaktformular umgangen wird.
+4. api/formular.js: serverseitige Prüfung (`TORTEN_MAX_PERSONEN = 30`) für
+   Torten- und Kontaktformular; Test in tests/formular.test.js ergänzt.
+5. Hinweistexte, FAQ (sichtbar + Schema) auf torten.html und llms.txt von
+   „ab 15 Personen" auf „15 bis 30 Personen" angepasst.
+6. Geprüft bei 1366 und 375 px: 10 → abgelehnt, 15 und 30 → ok, 31 →
+   abgelehnt mit Hinweis auf Filiale/Telefon; Cupcakes 200 Stück → ok.
+
+**Gilt weiter:** Mindestmenge 15 Personen. Größere Torten nur noch über
+Filiale oder Telefon.
+
 ### 2026-11-29 (später) — SEO-/Technik-Runde: lokale Schriften, 404-Seite, kanonische Startseiten-Links, Cache-Header
 
 **Wunsch (Kunde):** Seite noch einmal vollständig auf SEO und Suchmaschinen

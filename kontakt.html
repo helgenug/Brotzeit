@@ -416,7 +416,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mengeFeld = document.getElementById('k-menge');
   const MENGEN_REGELN = {
     'Torte bestellen': {
-      label: 'Personenzahl', min: 15, platzhalter: 'z.B. 20',
+      label: 'Personenzahl', min: 15, max: 30, platzhalter: 'z.B. 20',
+      maxText: 'Online-Anfragen für Torten sind bis 30 Personen möglich. Für größere Torten bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.',
       text: 'Online-Anfragen für Torten sind ab 15 Personen möglich. Für kleinere Personenzahlen bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.'
     },
     'Cupcakes & Petit Fours bestellen': {
@@ -442,6 +443,8 @@ document.addEventListener('DOMContentLoaded', () => {
       mengeFeld.required = true;
       mengeLabel.textContent = regel.label;
       mengeFeld.min = String(regel.min);
+      if (regel.max) { mengeFeld.max = String(regel.max); mengeFeld.dataset.mengenMaxText = regel.maxText; }
+      else { mengeFeld.removeAttribute('max'); delete mengeFeld.dataset.mengenMaxText; }
       mengeFeld.placeholder = regel.platzhalter;
       mengeFeld.dataset.mengenText = regel.text;
     } else {

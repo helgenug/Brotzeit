@@ -56,10 +56,10 @@ async function senden(felder, datei) {
   assert.equal(ergebnis.status, 200);
   assert.equal(mails[1].attachments[0].filename, 'lebenslauf.pdf');
 
-  ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Mia', email: 'mia@example.com', anlass: 'Hochzeit', datum: '2026-09-20', personen: '40', nachricht: 'Mit Beeren' });
+  ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Mia', email: 'mia@example.com', anlass: 'Hochzeit', datum: '2026-09-20', personen: '30', nachricht: 'Mit Beeren' });
   assert.equal(ergebnis.status, 200);
   assert.match(mails[2].subject, /Tortenanfrage: Hochzeit/);
-  assert.match(mails[2].text, /Personenzahl: 40/);
+  assert.match(mails[2].text, /Personenzahl: 30/);
 
   ergebnis = await senden({ ...basis, formular_typ: 'sushi', name: 'Tom', email: 'tom@example.com', datum: '2026-09-15', stueckzahl: '40', nachricht: 'Bitte vegetarisch' });
   assert.equal(ergebnis.status, 200);
@@ -83,6 +83,12 @@ async function senden(felder, datei) {
   // Mindestmengen: zu geringe Werte werden serverseitig abgelehnt (422),
   // unabhängig von der clientseitigen Prüfung in shared.js.
   ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Geburtstag', datum: '2026-09-25', personen: '10', nachricht: 'Zu wenig Personen' });
+  assert.equal(ergebnis.status, 422);
+
+  // Seit 2026-11-30: Torten online höchstens für 30 Personen (Cupcakes ohne Obergrenze).
+  ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Hochzeit', datum: '2026-09-25', personen: '31', nachricht: 'Zu viele Personen' });
+  assert.equal(ergebnis.status, 422);
+  ergebnis = await senden({ ...basis, formular_typ: 'kontakt', name: 'Ben', email: 'ben@example.com', betreff: 'Torte bestellen', menge: '31', nachricht: 'Zu viele Personen' });
   assert.equal(ergebnis.status, 422);
 
   ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Cupcakes', datum: '2026-09-25', personen: '20', nachricht: 'Zu wenig Stück' });
