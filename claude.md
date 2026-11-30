@@ -874,6 +874,13 @@ Datei/einen neuen Ordner einführt, hier ergänzen.
   `ueber-uns.html`, `kontakt.html`, `karriere.html`, `impressum.html`,
   `datenschutz.html`, `canapes.html`, `sushi.html`
 - `shared.css`, `shared.js`, `formular.js`
+- `404.html` (eigene Fehlerseite, noindex; nutzt absolute Pfade, weil sie
+  unter beliebigen URLs ausgeliefert wird)
+- `fonts/` — `fonts.css` + 9 `.woff2`-Dateien (Cormorant Garamond, Barlow)
+  und die beiden OFL-Lizenztexte. Schriften werden seit 2026-11-29 lokal
+  geladen, NICHT mehr von Google Fonts.
+- `vercel.json` (Redirects inkl. `/index.html` → `/`, Cache-Header für
+  `/fonts/` und `/images/`)
 - `api/formular.js`, `package.json` und `package-lock.json` (Vercel-Backend,
   `busboy` für Multipart-Uploads und `nodemailer` für IONOS-SMTP)
 - `json/preise.js` (Preisdaten für Preisliste + Frühstückskonfigurator)
@@ -1013,6 +1020,75 @@ nachfragen — die Redirect-Logik aus der Tabelle oben lässt sich leicht
 
 Diese Sektion wird bei JEDER Änderung an der Website fortgeschrieben
 (neuester Eintrag oben). Priorität hat immer die Website selbst.
+
+### 2026-11-30 — Torten: Personenzahl im Online-Formular auf höchstens 30 begrenzt
+
+**Wunsch (Kunde):** Im Bestellformular für Torten soll die Personenzahl
+auf 30 begrenzt sein.
+
+**Umgesetzte Schritte:**
+1. torten.html: Feld „Personenzahl" mit `max="30"` und eigener Meldung
+   (`data-mengen-max-text`). Bei Anlass „Cupcakes" (Stückzahl) entfällt die
+   Obergrenze, die Mindestmenge 40 bleibt.
+2. shared.js: Mengenprüfung um Obergrenze erweitert (Live-Warnung +
+   Browser-Meldung, gleiche Mechanik wie bei der Mindestmenge).
+3. kontakt.html: Betreff „Torte bestellen" ebenfalls 15–30 Personen, damit
+   die Grenze nicht über das Kontaktformular umgangen wird.
+4. api/formular.js: serverseitige Prüfung (`TORTEN_MAX_PERSONEN = 30`) für
+   Torten- und Kontaktformular; Test in tests/formular.test.js ergänzt.
+5. Hinweistexte, FAQ (sichtbar + Schema) auf torten.html und llms.txt von
+   „ab 15 Personen" auf „15 bis 30 Personen" angepasst.
+6. Geprüft bei 1366 und 375 px: 10 → abgelehnt, 15 und 30 → ok, 31 →
+   abgelehnt mit Hinweis auf Filiale/Telefon; Cupcakes 200 Stück → ok.
+
+**Gilt weiter:** Mindestmenge 15 Personen. Größere Torten nur noch über
+Filiale oder Telefon.
+
+### 2026-11-29 (später) — SEO-/Technik-Runde: lokale Schriften, 404-Seite, kanonische Startseiten-Links, Cache-Header
+
+**Wunsch (Kunde):** Seite noch einmal vollständig auf SEO und Suchmaschinen
+prüfen und optimieren.
+
+**Befund der Prüfung (alle 11 Seiten):** Titel, Beschreibungen, Canonicals,
+genau ein H1 je Seite, Alt-Texte, Bildmaße, Open Graph, JSON-LD (gültig),
+robots.txt, Sitemap und interne Links waren bereits in Ordnung. Offen
+waren nur die folgenden Punkte.
+
+**Umgesetzte Schritte:**
+1. Schriften lokal eingebunden (`fonts/fonts.css` + 9 woff2 aus @fontsource,
+   OFL-Lizenz liegt bei). Auf allen Seiten die drei Google-Fonts-Zeilen
+   ersetzt durch zwei `preload` + `<link rel="stylesheet" href="/fonts/fonts.css">`.
+   Spart zwei Fremdverbindungen vor dem ersten Rendern (LCP) und es fließt
+   beim Seitenaufruf keine IP-Adresse mehr an Google.
+2. datenschutz.html: Abschnitt „Google Web Fonts" durch „Web Fonts (lokal
+   eingebunden)" ersetzt — der alte Text wäre sonst sachlich falsch.
+   Bitte vom Kunden/Datenschutzbeauftragten gegenlesen lassen.
+3. Alle internen Startseiten-Links von `index.html` auf `/` umgestellt
+   (bzw. `/#anker`), passend zu Canonical und Sitemap. Zusätzlich 301
+   `/index.html` → `/` in vercel.json. **Folge:** Lokale Vorschau nur noch
+   über einen Webserver (`python -m http.server`), nicht mehr per file://.
+4. `404.html` neu (noindex, mit Links zu den wichtigsten Seiten).
+5. vercel.json: Cache-Header — `/fonts/` 1 Jahr immutable, `/images/`
+   7 Tage + stale-while-revalidate. **Achtung:** Wird ein Bild unter
+   GLEICHEM Dateinamen ersetzt, sehen wiederkehrende Besucher bis zu
+   7 Tage das alte. Bei Bildtausch besser neuen Dateinamen verwenden.
+6. karriere.html: Titel „Karriere & Jobs in der Bäckerei | Brotzeit Rostock"
+   und Beschreibung auf 149 Zeichen gekürzt (vorher 166, wurde abgeschnitten).
+7. sitemap.xml: `lastmod` der geänderten Seiten auf 2026-11-29.
+8. Geprüft bei 1366/768/375 px auf allen 12 Seiten: Schriften geladen,
+   keine Anfrage an Google Fonts, keine 404, kein horizontales Scrollen.
+
+**Nicht automatisch prüfbar (Lighthouse ließ sich in der Umgebung nicht
+starten):** Core-Web-Vitals-Messwerte — bitte nach dem Livegang über
+PageSpeed Insights gegenprüfen.
+
+**Offen / außerhalb des Codes:**
+- [ ] Google Search Console: Sitemap neu einreichen, Indexierung prüfen.
+- [ ] Google-Unternehmensprofil pflegen (Öffnungszeiten, Fotos, Bewertungen
+      beantworten) — für lokale Suchen wichtiger als jede Onpage-Maßnahme.
+- [ ] Titel von sushi.html (64), torten.html (63), ueber-uns.html (62 Zeichen)
+      sind minimal über der Anzeigegrenze; abgeschnitten wird nur der
+      Markenname am Ende. Bewusst nicht geändert.
 
 ### 2026-11-29 — E-Mail-Adresse info@brotzeit-rostock.de von allen Seiten entfernt
 

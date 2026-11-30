@@ -130,7 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── MINDESTMENGEN-PRÜFUNG (canapes.html, sushi.html, torten.html) ──
      Felder mit [data-mengen-text] bekommen eine Live-Warnung unterhalb des
      Felds und dieselbe Meldung im nativen Browser-Popup (setCustomValidity),
-     sobald der eingegebene Wert unter dem "min"-Attribut liegt. torten.html
+     sobald der eingegebene Wert unter dem "min"-Attribut liegt. Hat das Feld
+     zusätzlich ein "max"-Attribut und [data-mengen-max-text] (Torten: höchstens
+     30 Personen, seit 2026-11-30), gilt dasselbe für zu große Werte. torten.html
      schaltet das Feld (Personenzahl ↔ Stückzahl) je nach gewähltem Anlass
      dynamisch um und löst danach selbst ein "input"-Event aus, damit diese
      Prüfung automatisch mit den neuen Werten (min, data-mengen-text) läuft. */
@@ -141,11 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const minimum = Number(feld.min);
       const wert = feld.value === '' ? NaN : Number(feld.value);
       const zuWenig = feld.value !== '' && Number.isFinite(wert) && wert < minimum;
+      const maximum = feld.max === '' ? NaN : Number(feld.max);
+      const zuViel = feld.value !== '' && Number.isFinite(wert) && Number.isFinite(maximum) && wert > maximum;
+      const meldung = zuWenig ? feld.dataset.mengenText : (zuViel ? (feld.dataset.mengenMaxText || '') : '');
       if (warnung) {
-        warnung.textContent = zuWenig ? feld.dataset.mengenText : '';
-        warnung.classList.toggle('sichtbar', zuWenig);
+        warnung.textContent = meldung;
+        warnung.classList.toggle('sichtbar', zuWenig || zuViel);
       }
-      feld.setCustomValidity(zuWenig ? feld.dataset.mengenText : '');
+      feld.setCustomValidity(meldung);
     };
     feld.addEventListener('input', pruefen);
     feld.addEventListener('blur', pruefen);

@@ -29,14 +29,15 @@ function gueltigeEmail(value) {
 
 // Mindestbestellmengen für Online-Anfragen: Canapés/Bäcker-Sushi und
 // Cupcakes & Petitfours (Anlass "Cupcakes" im Torten-Formular) ab 40 Stück,
-// Torten sonst ab 15 Personen. Duplikat der Client-Prüfung in shared.js —
+// Torten sonst ab 15 und (seit 2026-11-30) höchstens 30 Personen. Duplikat der Client-Prüfung in shared.js —
 // die hier ist der eigentliche Schutz, falls jemand /api/formular direkt
 // ohne Browser-Validierung anspricht.
 // Betreff-Werte des Kontaktformulars, die eine Mindestbestellmenge haben
 // (siehe gleichnamige MENGEN_REGELN in kontakt.html) — "Personen" bei
 // Torte, sonst "Stück".
+const TORTEN_MAX_PERSONEN = 30;
 const KONTAKT_MENGEN_BETREFFE = {
-  'Torte bestellen': { minimum: 15, einheit: 'Personen' },
+  'Torte bestellen': { minimum: 15, maximum: TORTEN_MAX_PERSONEN, einheit: 'Personen' },
   'Cupcakes & Petit Fours bestellen': { minimum: 40, einheit: 'Stück' },
   'Canapés bestellen': { minimum: 40, einheit: 'Stück' },
   'Bäcker-Sushi bestellen': { minimum: 40, einheit: 'Stück' }
@@ -58,12 +59,18 @@ function mengenFehler(art, daten) {
         ? `Online-Anfragen für Cupcakes & Petitfours sind ab 40 Stück möglich. Kleinere Mengen ${telefonHinweis}`
         : `Online-Anfragen für Torten sind ab 15 Personen möglich. Für kleinere Personenzahlen ${telefonHinweis}`;
     }
+    if (!istCupcakes && menge > TORTEN_MAX_PERSONEN) {
+      return `Online-Anfragen für Torten sind bis ${TORTEN_MAX_PERSONEN} Personen möglich. Für größere Torten ${telefonHinweis}`;
+    }
   } else if (art === 'kontakt') {
     const regel = KONTAKT_MENGEN_BETREFFE[daten.betreff];
     if (regel) {
       const menge = parseInt(daten.menge, 10);
       if (!Number.isFinite(menge) || menge < regel.minimum) {
         return `Online-Anfragen für „${daten.betreff}“ sind ab ${regel.minimum} ${regel.einheit} möglich. Kleinere Mengen ${telefonHinweis}`;
+      }
+      if (regel.maximum && menge > regel.maximum) {
+        return `Online-Anfragen für „${daten.betreff}“ sind bis ${regel.maximum} ${regel.einheit} möglich. Größere Mengen ${telefonHinweis}`;
       }
     }
   }

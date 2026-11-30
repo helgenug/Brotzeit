@@ -44,9 +44,9 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="shared.css">
 
 <style>
@@ -144,7 +144,7 @@
 
 <!-- ── NAV ── [AREAL 10: Navigation — GLOBAL, identisch auf allen Seiten] -->
 <nav id="main-nav" role="navigation" aria-label="Hauptnavigation">
-  <a href="index.html" class="nav-logo">Brot<span>zeit</span></a>
+  <a href="/" class="nav-logo">Brot<span>zeit</span></a>
   <ul class="nav-links">
     <li><a href="speisekarte.html">Speisekarte</a></li>
     <li><a href="torten.html">Torten</a></li>
@@ -180,7 +180,7 @@
 
 <!-- ── BREADCRUMB ── -->
 <nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html">Startseite</a>
+  <a href="/">Startseite</a>
   <span class="breadcrumb-sep">›</span>
   <span class="breadcrumb-current">Datenschutz</span>
 </nav>
@@ -490,18 +490,9 @@
       Weitere Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung von YouTube unter: <a href="https://www.google.de/intl/de/policies/privacy" target="_blank" rel="noopener noreferrer">google.de/intl/de/policies/privacy</a>.
     </p>
 
-    <h3>Google Web Fonts</h3>
+    <h3>Web Fonts (lokal eingebunden)</h3>
     <p>
-      Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Web Fonts, die von Google bereitgestellt werden. Beim Aufruf einer Seite lädt Ihr Browser die benötigten Web Fonts in ihren Browsercache, um Texte und Schriftarten korrekt anzuzeigen.
-    </p>
-    <p>
-      Zu diesem Zweck muss der von Ihnen verwendete Browser Verbindung zu den Servern von Google aufnehmen. Hierdurch erlangt Google Kenntnis darüber, dass über Ihre IP-Adresse unsere Website aufgerufen wurde. Die Nutzung von Google Web Fonts erfolgt im Interesse einer einheitlichen und ansprechenden Darstellung unserer Online-Angebote. Dies stellt ein berechtigtes Interesse im Sinne von Art. 6 Abs. 1 lit. f DSGVO dar.
-    </p>
-    <p>
-      Wenn Ihr Browser Web Fonts nicht unterstützt, wird eine Standardschrift von Ihrem Computer genutzt.
-    </p>
-    <p>
-      Weitere Informationen zu Google Web Fonts finden Sie unter <a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener noreferrer">developers.google.com/fonts/faq</a> und in der Datenschutzerklärung von Google: <a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer">google.com/policies/privacy</a>.
+      Diese Seite nutzt zur einheitlichen Darstellung die Schriftarten „Cormorant Garamond" und „Barlow". Die Schriftdateien sind lokal auf unserem Server eingebunden. Beim Aufruf der Seite wird dafür keine Verbindung zu Servern von Google oder anderen Drittanbietern hergestellt.
     </p>
 
     <h3>Google Maps</h3>
@@ -557,7 +548,7 @@
 <footer id="main-footer" role="contentinfo">
   <div class="footer-top">
     <div class="footer-brand">
-      <a href="index.html" class="nav-logo">Brot<span>zeit</span></a>
+      <a href="/" class="nav-logo">Brot<span>zeit</span></a>
       <p>Bäckerei, Konditorei &amp; Café am Vögenteich 24, mitten in Rostock.</p>
     </div>
     <div class="footer-col">

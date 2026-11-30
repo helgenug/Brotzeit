@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#241B12">
+<title>Seite nicht gefunden – Brotzeit Rostock</title>
+<meta name="robots" content="noindex, follow">
+
+
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shared.css">
+
+<style>
+/* ── IMPRESSUM: Minimales Page-Teaser 30vh, dark, kein Bild ── */
+.page-teaser-minimal {
+  height: 30vh;
+  min-height: 220px;
+  background: var(--warm-dark);
+  display: flex;
+  align-items: flex-end;
+}
+.page-teaser-minimal .page-teaser-content {
+  padding: 0 48px 40px;
+}
+.page-teaser-minimal h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+.page-teaser-minimal h1 em {
+  font-style: italic;
+  color: var(--brown-light);
+}
+
+/* Impressum Text */
+.legal-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 48px;
+}
+.legal-container h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--warm-dark);
+  margin-top: 40px;
+  margin-bottom: 12px;
+}
+.legal-container h2:first-child { margin-top: 0; }
+.legal-container p,
+.legal-container address {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+  font-style: normal;
+  margin-bottom: 12px;
+}
+.legal-container a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.legal-container a:hover { text-decoration: underline; }
+.legal-placeholder {
+  display: inline-block;
+  background: rgba(200,97,42,0.1);
+  border: 1px dashed var(--accent);
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .page-teaser-minimal .page-teaser-content { padding: 0 24px 32px; }
+  .legal-container { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── COOKIE-BANNER ── [AREAL 5: Cookie-Banner — GLOBAL, identisch auf allen Seiten] -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie-Einstellungen" hidden>
+  <div class="cookie-banner-inner">
+    <p class="cookie-banner-text">Wir würden gerne Google Analytics nutzen, um zu verstehen, wie unsere Website besucht wird. Das setzt Cookies, die wir nur mit deiner Zustimmung aktivieren — mehr dazu in unserer <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" id="cookie-decline" class="btn-ghost-light">Ablehnen</button>
+      <button type="button" id="cookie-accept" class="btn-primary">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAV ── [AREAL 10: Navigation — GLOBAL, identisch auf allen Seiten] -->
+<nav id="main-nav" role="navigation" aria-label="Hauptnavigation">
+  <a href="/" class="nav-logo">Brot<span>zeit</span></a>
+  <ul class="nav-links">
+    <li><a href="/speisekarte.html">Speisekarte</a></li>
+    <li><a href="/torten.html">Torten</a></li>
+    <li><a href="/canapes.html">Canapés</a></li>
+    <li><a href="/sushi.html">Bäcker-Sushi</a></li>
+    <li><a href="/ueber-uns.html">Über uns</a></li>
+    <li><a href="/karriere.html">Karriere</a></li>
+    <li><a href="/kontakt.html">Kontakt</a></li>
+  </ul>
+  <button class="nav-burger" id="nav-burger" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILES OVERLAY-MENÜ ── -->
+<div class="nav-mobile" id="nav-mobile" role="dialog" aria-label="Navigation">
+  <a href="/speisekarte.html">Speisekarte</a>
+  <a href="/torten.html">Torten</a>
+  <a href="/canapes.html">Canapés</a>
+  <a href="/sushi.html">Bäcker-Sushi</a>
+  <a href="/ueber-uns.html">Über uns</a>
+  <a href="/karriere.html">Karriere</a>
+  <a href="/kontakt.html">Kontakt</a>
+  <p class="nav-mobile-sub">Am Vögenteich 24 · Rostock</p>
+</div>
+
+<!-- ── PAGE TEASER (minimal, 30vh, dark) ── [AREAL 20: Page-Teaser] -->
+<header class="page-teaser-minimal" role="banner">
+  <div class="page-teaser-content">
+    <h1>Seite nicht <em>gefunden.</em></h1>
+  </div>
+</header>
+
+
+<!-- ── 404 INHALT ──  -->
+<main>
+  <div class="legal-container">
+    <h2>Diese Seite gibt es leider nicht (mehr).</h2>
+    <p>Vielleicht wurde sie verschoben oder die Adresse enthält einen Tippfehler. Hier geht es weiter:</p>
+    <p>
+      <a href="/">Zur Startseite</a><br>
+      <a href="/speisekarte.html">Frühstück &amp; Speisekarte</a><br>
+      <a href="/torten.html">Hochzeitstorten &amp; individuelle Torten</a><br>
+      <a href="/canapes.html">Canapés</a><br>
+      <a href="/sushi.html">Bäcker-Sushi</a><br>
+      <a href="/kontakt.html">Kontakt, Öffnungszeiten &amp; Anfahrt</a>
+    </p>
+    <p>Brotzeit Rostock · Am Vögenteich 24 · 18055 Rostock · <a href="tel:+4938187729509">0381 87729509</a></p>
+  </div>
+</main>
+
+<!-- ── FOOTER ── [AREAL 40: Footer — GLOBAL, identisch auf allen Seiten] -->
+<footer id="main-footer" role="contentinfo">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo">Brot<span>zeit</span></a>
+      <p>Bäckerei, Konditorei &amp; Café am Vögenteich 24, mitten in Rostock.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Angebot</h4>
+      <a href="/speisekarte.html">Speisekarte</a>
+      <a href="/torten.html">Torten</a>
+      <a href="/canapes.html">Canapés</a>
+      <a href="/sushi.html">Bäcker-Sushi</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unternehmen</h4>
+      <a href="/ueber-uns.html">Über uns</a>
+      <a href="/karriere.html">Karriere</a>
+      <a href="/kontakt.html">Kontakt</a>
+    </div>
+    <div class="footer-col">
+      <h4>Öffnungszeiten</h4>
+      <p>Mo–Fr 07:30–17:30</p>
+      <p>Sa 08:00–14:00</p>
+      <p>So geschlossen</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Brotzeit Rostock</span>
+    <nav class="footer-legal" aria-label="Rechtliches">
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+      <button type="button" class="cookie-settings-link">Cookie-Einstellungen</button>
+    </nav>
+  </div>
+</footer>
+
+<script src="/shared.js"></script>
+</body>
+</html>
