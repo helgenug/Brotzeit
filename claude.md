@@ -1021,6 +1021,27 @@ nachfragen — die Redirect-Logik aus der Tabelle oben lässt sich leicht
 Diese Sektion wird bei JEDER Änderung an der Website fortgeschrieben
 (neuester Eintrag oben). Priorität hat immer die Website selbst.
 
+### 2026-12-04 — Korrektur: Torten online AB 30 Personen (nicht bis 30)
+
+**Anlass:** Der Wunsch vom 2026-11-30 war missverstanden. Gemeint war keine
+Obergrenze, sondern eine neue Mindestmenge: Online-Anfragen für Torten erst
+ab 30 Personen (vorher ab 15), nach oben offen. Vom Kunden so bestätigt.
+
+**Umgesetzte Schritte:**
+1. torten.html: `min="30"`, `max` und `data-mengen-max-text` entfernt,
+   Platzhalter „z.B. 40"; Hinweise, FAQ (sichtbar + Schema) auf „ab 30
+   Personen".
+2. kontakt.html: Betreff „Torte bestellen" ab 30 Personen, ohne Obergrenze.
+3. api/formular.js: `TORTEN_MIN_PERSONEN = 30`, Obergrenze entfernt; Tests
+   angepasst (29 → abgelehnt, 30 und 80 → ok).
+4. llms.txt: „Online-Anfragen ab 30 Personen".
+5. shared.js: Die allgemeine Obergrenzen-Prüfung (`max` +
+   `data-mengen-max-text`) bleibt im Code, wird aber von keinem Formular
+   mehr genutzt.
+
+**Unverändert:** Cupcakes & Petitfours, Canapés, Bäcker-Sushi ab 40 Stück.
+Der Eintrag vom 2026-11-30 unten ist damit überholt.
+
 ### 2026-11-30 — Torten: Personenzahl im Online-Formular auf höchstens 30 begrenzt
 
 **Wunsch (Kunde):** Im Bestellformular für Torten soll die Personenzahl

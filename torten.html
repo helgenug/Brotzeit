@@ -156,7 +156,7 @@
           "name": "Ab wie vielen Personen kann ich eine Hochzeitstorte online anfragen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Online-Anfragen für Torten sind für 15 bis 30 Personen möglich. Torten für weniger oder mehr Personen bestellen Sie bitte direkt in der Filiale am Vögenteich 24 oder telefonisch unter 0381 87729509."
+            "text": "Online-Anfragen für Torten sind ab 30 Personen möglich. Torten für weniger Personen bestellen Sie bitte direkt in der Filiale am Vögenteich 24 oder telefonisch unter 0381 87729509."
           }
         }
       ]
@@ -713,7 +713,7 @@
           <li class="reveal"><strong>Persönliche Beratung</strong><span>Motiv, Geschmack, Größe und Termin klären wir im Gespräch. Danach erhalten Sie ein schriftliches, verbindliches Angebot.</span></li>
           <li class="reveal"><strong>Böden &amp; Cremes nach Wunsch</strong><span>Zum Beispiel Red Velvet, Regenbogenböden, Schoko, Nougat, Vanillecreme oder Joghurt-Sahne mit Himbeeren, Erdbeeren oder Blaubeeren.</span></li>
           <li class="reveal"><strong>Abholung oder Lieferung</strong><span>Abholung am Vögenteich 24, Lieferung auf Anfrage – etwa nach Warnemünde, Dierkow, Toitenwinkel und in die Stadtmitte.</span></li>
-          <li class="reveal"><strong>Rechtzeitig anfragen</strong><span>Mindestens 7–10 Tage vorher, online für 15 bis 30 Personen. Für kleinere oder größere Torten melden Sie sich gern direkt im Laden oder unter <a href="tel:+4938187729509">0381 87729509</a>.</span></li>
+          <li class="reveal"><strong>Rechtzeitig anfragen</strong><span>Mindestens 7–10 Tage vorher, online ab 30 Personen. Für kleinere Torten melden Sie sich gern direkt im Laden oder unter <a href="tel:+4938187729509">0381 87729509</a>.</span></li>
         </ul>
         <a href="#anfrage" class="btn-primary kategorie-apply-btn hochzeit-cta reveal" data-anlass="Hochzeit">Hochzeitstorte anfragen</a>
       </div>
@@ -960,7 +960,7 @@
       </details>
       <details class="faq-item reveal">
         <summary>Ab wie vielen Personen kann ich eine Hochzeitstorte online anfragen?</summary>
-        <p>Online-Anfragen für Torten sind für 15 bis 30 Personen möglich. Torten für weniger oder mehr Personen bestellen Sie bitte direkt in der Filiale am Vögenteich 24 oder telefonisch unter 0381 87729509.</p>
+        <p>Online-Anfragen für Torten sind ab 30 Personen möglich. Torten für weniger Personen bestellen Sie bitte direkt in der Filiale am Vögenteich 24 oder telefonisch unter 0381 87729509.</p>
       </details>
     </div>
   </div>
@@ -971,7 +971,7 @@
   <div class="section-wrap">
     <p class="bestellmengen-hinweis reveal">
       <strong>Hinweis zu Bestellmengen · Torten</strong>
-      <span>Online-Anfragen für Torten sind für 15 bis 30 Personen möglich. Torten für kleinere oder größere Personenzahlen bestellen Sie bitte direkt in unserer Filiale oder fragen telefonisch unter <a href="tel:+4938187729509">0381 87729509</a> bei uns an.</span>
+      <span>Online-Anfragen für Torten sind ab 30 Personen möglich. Torten für kleinere Personenzahlen bestellen Sie bitte direkt in unserer Filiale oder fragen telefonisch unter <a href="tel:+4938187729509">0381 87729509</a> bei uns an.</span>
     </p>
     <p class="bestellmengen-hinweis reveal">
       <strong>Hinweis zu Bestellmengen · Cupcakes &amp; Petit Fours</strong>
@@ -1041,9 +1041,8 @@
             </div>
             <div class="form-group">
               <label for="t-personen">Personenzahl</label>
-              <input type="number" id="t-personen" name="personen" min="15" max="30" placeholder="z.B. 20" required
-                     data-mengen-text="Online-Anfragen für Torten sind ab 15 Personen möglich. Für kleinere Personenzahlen bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen."
-                     data-mengen-max-text="Online-Anfragen für Torten sind bis 30 Personen möglich. Für größere Torten bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.">
+              <input type="number" id="t-personen" name="personen" min="30" placeholder="z.B. 40" required
+                     data-mengen-text="Online-Anfragen für Torten sind ab 30 Personen möglich. Für kleinere Personenzahlen bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.">
               <p class="mengen-warnung" aria-live="polite"></p>
             </div>
           </div>
@@ -1146,7 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Personenzahl-/Stückzahl-Feld: Cupcakes & Petitfours werden stückweise bestellt
      (Mindestmenge 40), alle anderen Anlässe sind Torten nach Personenzahl (Mindestmenge
-     15) — ein Feld wird deshalb je nach Dropdown-Auswahl live umbeschriftet. Das
+     30) — ein Feld wird deshalb je nach Dropdown-Auswahl live umbeschriftet. Das
      abschließende "input"-Event stößt die Mindestmengen-Prüfung aus shared.js erneut an. */
   const personenFeld = document.getElementById('t-personen');
   const personenLabel = document.querySelector('label[for="t-personen"]');
@@ -1154,13 +1153,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!anlassSelect || !personenFeld || !personenLabel) return;
     const istCupcakes = anlassSelect.value === 'Cupcakes';
     personenLabel.textContent = istCupcakes ? 'Stückzahl' : 'Personenzahl';
-    personenFeld.min = istCupcakes ? '40' : '15';
-    /* Torten online höchstens für 30 Personen; Cupcakes ohne Obergrenze. */
-    if (istCupcakes) personenFeld.removeAttribute('max'); else personenFeld.max = '30';
-    personenFeld.placeholder = istCupcakes ? 'z.B. 50' : 'z.B. 20';
+    personenFeld.min = istCupcakes ? '40' : '30';
+    personenFeld.placeholder = istCupcakes ? 'z.B. 50' : 'z.B. 40';
     personenFeld.dataset.mengenText = istCupcakes
       ? 'Online-Anfragen sind ab 40 Stück möglich. Kleinere Mengen bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.'
-      : 'Online-Anfragen für Torten sind ab 15 Personen möglich. Für kleinere Personenzahlen bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.';
+      : 'Online-Anfragen für Torten sind ab 30 Personen möglich. Für kleinere Personenzahlen bitte direkt in der Filiale oder telefonisch unter 0381 87729509 anfragen.';
     personenFeld.dispatchEvent(new Event('input'));
   }
   if (anlassSelect) anlassSelect.addEventListener('change', aktualisiereMengenfeld);
