@@ -131,8 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
      Felder mit [data-mengen-text] bekommen eine Live-Warnung unterhalb des
      Felds und dieselbe Meldung im nativen Browser-Popup (setCustomValidity),
      sobald der eingegebene Wert unter dem "min"-Attribut liegt. Hat das Feld
-     zusätzlich ein "max"-Attribut und [data-mengen-max-text] (Torten: höchstens
-     30 Personen, seit 2026-11-30), gilt dasselbe für zu große Werte. torten.html
+     zusätzlich ein "max"-Attribut und [data-mengen-max-text] (derzeit von keinem
+     Formular genutzt), gilt dasselbe für zu große Werte. torten.html
      schaltet das Feld (Personenzahl ↔ Stückzahl) je nach gewähltem Anlass
      dynamisch um und löst danach selbst ein "input"-Event aus, damit diese
      Prüfung automatisch mit den neuen Werten (min, data-mengen-text) läuft. */

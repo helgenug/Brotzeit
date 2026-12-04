@@ -74,7 +74,7 @@ async function senden(felder, datei) {
   assert.match(mails[4].text, /Vegetarisch und ohne Nüsse/);
 
   // Cupcakes & Petitfours teilen sich das Torten-Formular (Anlass "Cupcakes") —
-  // dort gilt die 40-Stück-Regel statt der 15-Personen-Regel, und die E-Mail
+  // dort gilt die 40-Stück-Regel statt der 30-Personen-Regel, und die E-Mail
   // beschriftet das Feld entsprechend als "Stückzahl" statt "Personenzahl".
   ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Nina', email: 'nina@example.com', anlass: 'Cupcakes', datum: '2026-09-22', personen: '50', nachricht: 'Bitte bunt gemischt' });
   assert.equal(ergebnis.status, 200);
@@ -85,10 +85,10 @@ async function senden(felder, datei) {
   ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Geburtstag', datum: '2026-09-25', personen: '10', nachricht: 'Zu wenig Personen' });
   assert.equal(ergebnis.status, 422);
 
-  // Seit 2026-11-30: Torten online höchstens für 30 Personen (Cupcakes ohne Obergrenze).
-  ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Hochzeit', datum: '2026-09-25', personen: '31', nachricht: 'Zu viele Personen' });
+  // Seit 2026-12-04: Torten online erst ab 30 Personen, ohne Obergrenze.
+  ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Hochzeit', datum: '2026-09-25', personen: '29', nachricht: 'Knapp zu wenig Personen' });
   assert.equal(ergebnis.status, 422);
-  ergebnis = await senden({ ...basis, formular_typ: 'kontakt', name: 'Ben', email: 'ben@example.com', betreff: 'Torte bestellen', menge: '31', nachricht: 'Zu viele Personen' });
+  ergebnis = await senden({ ...basis, formular_typ: 'kontakt', name: 'Ben', email: 'ben@example.com', betreff: 'Torte bestellen', menge: '29', nachricht: 'Knapp zu wenig Personen' });
   assert.equal(ergebnis.status, 422);
 
   ergebnis = await senden({ ...basis, formular_typ: 'torte', name: 'Ben', email: 'ben@example.com', anlass: 'Cupcakes', datum: '2026-09-25', personen: '20', nachricht: 'Zu wenig Stück' });
@@ -103,9 +103,9 @@ async function senden(felder, datei) {
   // kontakt.html: seit 2026-09-28 hat das Betreff-Dropdown ebenfalls
   // Torte/Cupcakes/Canapés/Bäcker-Sushi mit denselben Mindestmengen wie die
   // eigenen Anfrageseiten, geprüft über das neue Feld "menge".
-  ergebnis = await senden({ ...basis, formular_typ: 'kontakt', name: 'Jule', email: 'jule@example.com', betreff: 'Torte bestellen', menge: '20', nachricht: 'Geburtstagstorte' });
+  ergebnis = await senden({ ...basis, formular_typ: 'kontakt', name: 'Jule', email: 'jule@example.com', betreff: 'Torte bestellen', menge: '80', nachricht: 'Hochzeitstorte' });
   assert.equal(ergebnis.status, 200);
-  assert.match(mails[6].text, /Personenzahl: 20/);
+  assert.match(mails[6].text, /Personenzahl: 80/);
 
   ergebnis = await senden({ ...basis, formular_typ: 'kontakt', name: 'Finn', email: 'finn@example.com', betreff: 'Cupcakes & Petit Fours bestellen', menge: '50', nachricht: 'Für eine Feier' });
   assert.equal(ergebnis.status, 200);
